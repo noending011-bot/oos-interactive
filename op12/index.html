@@ -340,7 +340,8 @@
 <canvas id="confetti"></canvas>
 
 <header>
-  <div class="brand"><a href="../" style="text-decoration:none;color:#fff;background:rgba(0,0,0,0.22);padding:5px 11px;border-radius:10px;font-size:13px;margin-right:4px;">← Hub</a>
+  <div class="brand">
+    <a href="../" style="text-decoration:none;color:#fff;background:rgba(0,0,0,0.22);padding:5px 11px;border-radius:10px;font-size:13px;margin-right:4px;">← Hub</a>
     <span>🎁</span>
     <span class="serif">Mystery Gift Box</span>
   </div>
@@ -433,7 +434,7 @@ const GIFTS = [
     y7Person:"person_mom", y7Prefix:"This chocolate box is ", y7For:"for my mom", y7End:"!" },
   { num:8, key:"smelly sock", article:"a smelly sock", label:"Smelly Sock", img:"gift_smelly_sock", type:"silly", boxColor:"#2E7D32", ribColor:"#FFCDD2",
     clues:["Uh-oh! It has a funny green smell!", "You wear it on your foot... Ew!"],
-    y7Person:null, y7Prefix:"Not for my mom! It is ", y7For:"for the monster", y7End:"!" }
+    y7Person:null, y7Prefix:"Not for my mom! It is ", y7For:"for the teacher", y7End:"!" }
 ];
 
 const VERBS = [
@@ -722,8 +723,12 @@ function renderModal() {
         <p style="font-size:22px;font-weight:800;color:var(--green);margin:6px 0 0;">Say together: "3, 2, 1 — Open the box, please!"</p>
       ` : isSilly ? `
         <div style="background:#DCEDC8;border:2.5px solid #558B2F;border-radius:18px;padding:14px;">
-          <div style="font-size:26px;font-weight:900;color:#33691E;">Ew! I don't want a smelly sock!</div>
-          <div style="font-size:20px;font-weight:800;color:#C0392B;margin-top:4px;">Give it back! Pick another box!</div>
+          <div style="font-size:24px;font-weight:900;color:#33691E;">Ew! I don't want a smelly sock! Give it back!</div>
+          <div style="margin-top:8px;background:#FFF3E0;border:2.5px dashed #E65100;border-radius:14px;padding:10px 14px;display:inline-block;">
+            <span style="font-size:21px;font-weight:900;color:#C0392B;">🧦 FUN MISSION: Throw a real sock at the teacher!</span>
+            <div style="font-size:16px;font-weight:800;color:#2B2B2B;margin-top:3px;">Say: "Teacher! Catch the smelly sock!" (Then pick another box!)</div>
+          </div>
+          <div style="margin-top:8px;"><button class="action-btn" style="background:#558B2F;color:#fff;font-size:15px;padding:7px 18px;" onclick="playSilly()">🧦 Whoosh! Sound!</button></div>
         </div>
       ` : `
         <div class="routine-grid">
@@ -765,6 +770,12 @@ function renderModal() {
             ${g.y7Prefix}<span class="for-hl">${g.y7For}</span>${g.y7End}
           </div>
         </div>
+        ${isSilly ? `
+          <div style="margin-top:10px;background:#FFF3E0;border:2.5px dashed #E65100;border-radius:14px;padding:8px 16px;display:inline-block;">
+            <span style="font-size:19px;font-weight:900;color:#C0392B;">🧦 FUN MISSION: Throw a real sock at the teacher!</span>
+            <button class="action-btn" style="background:#558B2F;color:#fff;font-size:14px;padding:5px 14px;margin-left:10px;" onclick="playSilly()">🧦 Whoosh!</button>
+          </div>
+        ` : ""}
       ` : ""}
     `;
   }
@@ -915,7 +926,11 @@ function showWheelWinner(slice) {
       <img src="${IMAGES[g.img]}" class="spin-in" alt="${g.label}" />
       <div class="wheel-prompt">
         ${g.type === "silly"
-          ? `<span style="color:#558B2F">Ew! I don't want a smelly sock!</span><br/>Spin again!`
+          ? `<span style="color:#558B2F">Ew! I don't want a smelly sock!</span><br/>
+             <div style="margin-top:8px;background:#FFF3E0;border:2.5px dashed #E65100;border-radius:14px;padding:8px 12px;font-size:18px;color:#C0392B;">
+               🧦 <b>FUN MISSION:</b> Throw a real sock at the teacher!<br/>
+               <span style="font-size:15px;color:#2B2B2B;">"Teacher! Catch the smelly sock!"</span>
+             </div>`
           : `1. I <span style="color:#C0392B;text-decoration:underline">want</span> ${g.article}!<br/>
              2. <span style="color:#236B46;text-decoration:underline">Give</span> me ${g.article}, please!<br/>
              3. I <span style="color:#2874A6;text-decoration:underline">take</span> it! Thank you!`}
