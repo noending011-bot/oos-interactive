@@ -1,58 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Odyssey English · Interactive Class Hub</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Odyssey English · Interactive Monthly Opening Hub</title>
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; padding: 36px 20px;
-    background: #FFFDF7; color: #2B2B2B;
+    margin: 0; padding: 32px 20px 48px; background: #FFFDF7; color: #2B2B2B;
     font-family: "Calibri", "Segoe UI", -apple-system, sans-serif;
     display: flex; flex-direction: column; align-items: center; min-height: 100vh;
   }
-  h1 {
-    font-family: "Century Schoolbook", Georgia, serif;
-    color: #1B4D3E; font-size: 36px; margin: 0 0 8px; text-align: center;
-  }
+  h1 { font-family: "Century Schoolbook", Georgia, serif; color: #1B4D3E; font-size: 36px; margin: 0 0 8px; text-align: center; }
   p.sub { color: #6E6A63; font-size: 17px; margin: 0 0 28px; text-align: center; font-weight: 700; }
   .grid {
-    width: 100%; max-width: 820px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+    width: 100%; max-width: 1080px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
   }
   a.card {
-    display: block; text-decoration: none; color: inherit;
-    background: #fff; border: 3px solid #F4B400; border-radius: 22px;
-    padding: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-decoration: none; color: inherit;
+    background: #fff; border: 3px solid #E5DDD0; border-radius: 22px;
+    padding: 22px; box-shadow: 0 6px 18px rgba(0,0,0,0.07);
     transition: transform 0.18s, box-shadow 0.18s;
   }
   a.card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(0,0,0,0.14); }
   .badge {
-    display: inline-block; background: #C0392B; color: #fff;
-    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.8px;
+    display: inline-block; color: #fff; padding: 4px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; width: fit-content;
   }
-  .card h2 {
-    font-family: "Century Schoolbook", Georgia, serif;
-    font-size: 26px; margin: 12px 0 8px; color: #C0392B;
-  }
-  .card p { margin: 0 0 14px; font-size: 15px; color: #555; line-height: 1.5; }
+  .card h2 { font-family: "Century Schoolbook", Georgia, serif; font-size: 24px; margin: 12px 0 8px; }
+  .card p { margin: 0 0 16px; font-size: 14.5px; color: #555; line-height: 1.55; }
   .go {
     display: inline-block; background: #F4B400; color: #2B2B2B;
-    font-weight: 900; padding: 9px 18px; border-radius: 999px; font-size: 15px;
+    font-weight: 900; padding: 8px 18px; border-radius: 999px; font-size: 14.5px; width: fit-content;
   }
 </style>
 </head>
 <body>
-  <h1>Odyssey Interactive Opening Hub</h1>
-  <p class="sub">Click a lesson to open directly in your classroom browser!</p>
+  <h1>✨ Odyssey Interactive Opening Hub ✨</h1>
+  <p class="sub">Monthly 5-Minute English Games (Age 6 &amp; Age 7) — Click any month to play!</p>
   <div class="grid">
-    <a class="card" href="./op12/">
-      <span class="badge">DECEMBER OPENING · AGE 6 &amp; 7</span>
-      <h2>🎁 Mystery Gift Box!</h2>
-      <p><b>Age 6:</b> open · want · give · take<br/><b>Age 7:</b> Who is it for? (for my ___)</p>
-      <span class="go">Open Game →</span>
-    </a>
+    <a class="card" style="border-color:#2874A6" href="./op06-places/"><div><span class="badge" style="background:#2874A6">JUNE · A</span><h2 style="color:#2874A6">🗺️ I Go to Places!</h2><p><b>Game:</b> 🔍 9-Tile Peek-a-Boo + 🎡 Double Spin<br/><b>6YO:</b> I go to the park! · <b>7YO:</b> with my ___</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#E67E22" href="./op06-summer/"><div><span class="badge" style="background:#E67E22">JUNE · B</span><h2 style="color:#E67E22">☀️ Summer Is Coming!</h2><p><b>Game:</b> 🎈 20s Speed Balloon + 🎡 Feeling×Why<br/><b>6YO:</b> I'm happy! · <b>7YO:</b> because ___</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#C2185B" href="./op07/"><div><span class="badge" style="background:#C2185B">JULY</span><h2 style="color:#C2185B">🎂 Happy Birthday!</h2><p><b>Game:</b> 🎂 Interactive Cake Builder + 🎁 Gifts<br/><b>6YO:</b> I want a ___! · <b>7YO:</b> for my birthday</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#2E7D32" href="./op09/"><div><span class="badge" style="background:#2E7D32">SEPTEMBER</span><h2 style="color:#2E7D32">🕷️ Funny Bug Stories!</h2><p><b>Game:</b> 🔍 Bug Hunt + 🏃 10-Step Escape Race<br/><b>6YO:</b> A spider! · <b>7YO:</b> in / on / under my ___</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#D35400" href="./op10/"><div><span class="badge" style="background:#D35400">OCTOBER</span><h2 style="color:#D35400">❓ Did You ___?</h2><p><b>Game:</b> 🃏 Memory Flip & Freeze + 🎡 Wheel<br/><b>6YO:</b> Yes, I did! · <b>7YO:</b> past tense yesterday</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#B85D19" href="./op11/"><div><span class="badge" style="background:#B85D19">NOVEMBER</span><h2 style="color:#B85D19">🍂 Windy Autumn Clothes!</h2><p><b>Game:</b> 👗 Dress-Up Builder + 🏃 Wind Race<br/><b>6YO:</b> Do you have ___? · <b>7YO:</b> but I have my ___</p></div><span class="go">Play Game →</span></a><a class="card" style="border-color:#C0392B" href="./op12/"><div><span class="badge" style="background:#C0392B">DECEMBER · NEW</span><h2 style="color:#C0392B">🎁 Mystery Gift Box!</h2><p><b>Game:</b> 🎁 8 Mystery Boxes + 🎡 Spin Wheel<br/><b>6YO:</b> open·want·give·take · <b>7YO:</b> for my ___</p></div><span class="go">Play Game →</span></a>
   </div>
 </body>
 </html>
