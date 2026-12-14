@@ -362,7 +362,21 @@ function animateWheel(canvasId, items, stateObj, onDone) {
   if (stateObj.spinning) return;
   stateObj.spinning = true;
   const n = items.length, step = Math.PI*2/n;
-  const targetIdx = Math.floor(Math.random()*n);
+  if (!stateObj._bag || stateObj._bag.length === 0 || stateObj._bagN !== n) {
+    const bag = Array.from({ length: n }, (_, i) => i);
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bag[i], bag[j]] = [bag[j], bag[i]];
+    }
+    if (n > 1 && bag[0] === stateObj._lastIdx) {
+      const s = 1 + Math.floor(Math.random() * (n - 1));
+      [bag[0], bag[s]] = [bag[s], bag[0]];
+    }
+    stateObj._bag = bag;
+    stateObj._bagN = n;
+  }
+  const targetIdx = stateObj._bag.shift();
+  stateObj._lastIdx = targetIdx;
   const targetMod = ((-targetIdx*step)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
   const curMod = ((stateObj.angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
   let delta = targetMod - curMod; if (delta <= 0) delta += Math.PI*2;

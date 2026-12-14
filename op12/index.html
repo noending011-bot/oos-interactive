@@ -445,12 +445,12 @@ const VERBS = [
 ];
 
 const PEOPLE_WHEEL = [
-  { label:"for my mom", short:"Mom", img:"person_mom", color:"#FADBD8" },
-  { label:"for my dad", short:"Dad", img:"person_dad", color:"#D6EAF8" },
-  { label:"for my friend", short:"Friend", img:"person_friend", color:"#D4EFDF" },
-  { label:"for me!", short:"Me!", img:"person_me", color:"#FCF3CF" },
-  { label:"for my sister", short:"Sister", img:null, color:"#EBDEF0" },
-  { label:"for my brother", short:"Brother", img:null, color:"#FDEBD0" }
+  { label:"for my mom", short:"Mom", img:"person_mom", emoji:"👩", color:"#FADBD8" },
+  { label:"for my dad", short:"Dad", img:"person_dad", emoji:"👨", color:"#D6EAF8" },
+  { label:"for my friend", short:"Friend", img:"person_friend", emoji:"🧒", color:"#D4EFDF" },
+  { label:"for me", short:"Me!", img:"person_me", emoji:"🙋", color:"#FCF3CF" },
+  { label:"for my sister", short:"Sister", img:null, emoji:"👧", color:"#EBDEF0" },
+  { label:"for my brother", short:"Brother", img:null, emoji:"👦", color:"#FDEBD0" }
 ];
 
 const GIFT_SLICE_COLORS = ["#FADBD8","#D4EFDF","#D6EAF8","#FCF3CF","#EBDEF0","#FDEBD0","#D1F2EB","#E8F5E9"];
@@ -786,15 +786,36 @@ const wheelCanvas = document.getElementById("wheelCanvas");
 const wCtx = wheelCanvas.getContext("2d");
 let wheelAngle = 0; // radians
 let spinning = false;
+let wheelBags = { 6: [], 7: [] };
+let lastWheelIdx = { 6: -1, 7: -1 };
+
+function pickNextWheelIndex(age, n) {
+  let bag = wheelBags[age];
+  if (!bag || bag.length === 0) {
+    bag = Array.from({ length: n }, (_, i) => i);
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bag[i], bag[j]] = [bag[j], bag[i]];
+    }
+    if (n > 1 && bag[0] === lastWheelIdx[age]) {
+      const swapIdx = 1 + Math.floor(Math.random() * (n - 1));
+      [bag[0], bag[swapIdx]] = [bag[swapIdx], bag[0]];
+    }
+    wheelBags[age] = bag;
+  }
+  const picked = bag.shift();
+  lastWheelIdx[age] = picked;
+  return picked;
+}
 
 function getWheelSlices() {
   if (currentAge === 6) {
     return GIFTS.map((g, i) => ({
-      label: g.label, img: g.img, color: GIFT_SLICE_COLORS[i], data: g
+      label: g.label, img: g.img, emoji: "🎁", color: GIFT_SLICE_COLORS[i], data: g
     }));
   }
   return PEOPLE_WHEEL.map(p => ({
-    label: p.short, img: p.img, color: p.color, data: p
+    label: p.short, img: p.img, emoji: p.emoji || "🎁", color: p.color, data: p
   }));
 }
 
@@ -845,10 +866,18 @@ function drawWheel() {
       wCtx.textAlign = "center";
       wCtx.fillText(slices[i].label, 0, 42);
     } else {
-      wCtx.fillStyle = "#2B2B2B";
-      wCtx.font = "bold 20px Calibri, sans-serif";
+      wCtx.beginPath();
+      wCtx.arc(0, -10, 34, 0, Math.PI * 2);
+      wCtx.fillStyle = "#FFFFFF";
+      wCtx.fill();
+      wCtx.font = "36px 'Apple Color Emoji','Segoe UI Emoji',sans-serif";
       wCtx.textAlign = "center";
-      wCtx.fillText(slices[i].label, 0, 6);
+      wCtx.textBaseline = "middle";
+      wCtx.fillText(slices[i].emoji || "🎁", 0, -9);
+      wCtx.textBaseline = "alphabetic";
+      wCtx.fillStyle = "#2B2B2B";
+      wCtx.font = "bold 16px Calibri, sans-serif";
+      wCtx.fillText(slices[i].label, 0, 42);
     }
     wCtx.restore();
   }
@@ -872,8 +901,8 @@ function spinWheel() {
   const n = slices.length;
   const step = (Math.PI * 2) / n;
 
-  // Pick a truly random target slice & 5–7 full rotations
-  const targetIdx = Math.floor(Math.random() * n);
+  // Pick next fair shuffled slice (never repeats twice in a row) & 5–7 full rotations
+  const targetIdx = pickNextWheelIndex(currentAge, n);
   const targetMod = ((-targetIdx * step) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
   const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
   let delta = targetMod - currentMod;
@@ -941,8 +970,8 @@ function showWheelWinner(slice) {
     playFanfare(false);
     launchConfetti(60);
     res.innerHTML = `
-      <div class="wheel-result-title serif" style="color:var(--orange)">${p.label}</div>
-      ${p.img ? `<img src="${IMAGES[p.img]}" class="spin-in" alt="${p.label}" />` : `<div style="font-size:64px;margin:28px 0;">🎁</div>`}
+      <div class="wheel-result-title serif" style="color:var(--orange)">${p.label}!</div>
+      ${p.img ? `<img src="${IMAGES[p.img]}" class="spin-in" alt="${p.label}" />` : `<div style="font-size:88px;margin:22px 0;line-height:1;">${p.emoji || "🎁"}</div>`}
       <div class="wheel-prompt">
         "I want a ___ <span class="for-hl">${p.label}</span>!"<br/>
         <span style="font-size:16px;color:var(--muted)">(Or: "This gift is <span class="for-hl">${p.label}</span>!")</span>
